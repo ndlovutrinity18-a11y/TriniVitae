@@ -3,16 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TriniVitae helps job seekers create ATS-friendly resumes powered by artificial intelligence.">
     <title>TriniVitae | AI Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-   <h1>TriniVitae</h1>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#home" class="brand" aria-label="TriniVitae home">TriniVitae</a>
 
-<h4>Build professional resumes</h4>
-<h5>powered by Artificial Intelligence</h5>
+            <button
+                class="nav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="primary-nav"
+                aria-label="Toggle navigation menu"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-<p>★★★★★ Trusted by job seekers</p>
+            <nav class="site-nav" aria-label="Main navigation">
+                <ul id="primary-nav" class="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#resume-builder">Resume Builder</a></li>
+                    <li><a href="#templates">Templates</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
 
-[ Build My Resume ] 
+            <a href="#build" class="nav-cta">Build My Resume</a>
+        </div>
+    </header>
+
+    <main id="home" class="hero">
+        <div class="container hero-content">
+            <h1>TriniVitae</h1>
+            <h4>Build professional resumes</h4>
+            <h5>powered by Artificial Intelligence</h5>
+            <p>★★★★★ Trusted by job seekers</p>
+            <a href="#build" class="cta-button">Build My Resume</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
