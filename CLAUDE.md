@@ -35,3 +35,15 @@ Examples:
 - docs:
 - style:
 - refactor:
+
+## Project Rules
+
+1. Navigation must use semantic HTML elements such as `<header>` and `<nav>`.
+
+2. Interactive navigation must be keyboard accessible and usable on mobile screen sizes.
+
+3. CSS changes must preserve the existing TriniVitae visual design unless a redesign is explicitly requested.
+
+4. Before considering a feature complete, test it at both desktop and mobile widths.
+
+5. AI-generated changes must be reviewed in the browser before committing.
