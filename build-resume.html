@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Build a professional resume with TriniVitae." />
+    <title>Build My Resume | TriniVitae</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="TriniVitae home">TriniVitae</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu"><span></span><span></span><span></span></button>
+        <nav class="site-nav" aria-label="Main navigation">
+          <ul id="primary-nav" class="nav-list">
+            <li><a href="index.html" class="nav-link">Home</a></li>
+            <li><a href="analyze-cv.html" class="nav-link">Analyze CV</a></li>
+            <li><a href="ats-analysis.html" class="nav-link">ATS Analysis</a></li>
+            <li><a href="improve-cv.html" class="nav-link">Improve CV</a></li>
+            <li><a href="tailor-cv.html" class="nav-link">Tailor CV</a></li>
+            <li><a href="about.html" class="nav-link">About</a></li>
+          </ul>
+        </nav>
+        <a href="build-resume.html" class="nav-cta" aria-current="page">Build My Resume</a>
+      </div>
+    </header>
+    <main>
+      <section class="page active">
+        <div class="container section-shell">
+          <div class="section-heading"><p class="eyebrow">Resume Builder</p><h1>Build your CV</h1></div>
+          <div class="builder-layout">
+            <form id="resume-form" class="panel form-panel">
+              <div class="form-section"><h2>Personal Information</h2><div class="field-grid two-col">
+                <label><span>Full Name</span><input type="text" id="full-name" data-group="personal" data-field="fullName" placeholder="Your full name" required /></label>
+                <label><span>Professional Title</span><input type="text" id="professional-title" data-group="personal" data-field="professionalTitle" placeholder="e.g. Marketing Graduate" /></label>
+                <label><span>Email</span><input type="email" id="email" data-group="personal" data-field="email" placeholder="name@email.com" required /></label>
+                <label><span>Phone</span><input type="tel" id="phone" data-group="personal" data-field="phone" placeholder="+1 (555) 123-4567" /></label>
+                <label><span>Location</span><input type="text" id="location" data-group="personal" data-field="location" placeholder="City, Country" /></label>
+                <label><span>LinkedIn</span><input type="url" id="linkedin" data-group="personal" data-field="linkedIn" placeholder="https://linkedin.com/in/yourname" /></label>
+                <label><span>Portfolio</span><input type="url" id="portfolio" data-group="personal" data-field="portfolio" placeholder="https://yourportfolio.com" /></label>
+              </div></div>
+              <div class="form-section"><h2>Professional Summary</h2><label><span>Summary</span><textarea id="summary" data-group="summary" rows="5" placeholder="Write a concise professional summary."></textarea></label></div>
+              <div class="form-section"><div class="section-topline"><h2>Education</h2><button type="button" class="inline-button add-entry" data-array="education">Add Education</button></div><div id="education-list" class="entry-list"></div></div>
+              <div class="form-section"><div class="section-topline"><h2>Work Experience</h2><button type="button" class="inline-button add-entry" data-array="experience">Add Experience</button></div><div id="experience-list" class="entry-list"></div></div>
+              <div class="form-section"><div class="section-topline"><h2>Skills</h2><button type="button" class="inline-button add-entry" data-array="skills">Add Skill</button></div><div id="skills-list" class="entry-list compact-list"></div></div>
+              <div class="form-section"><div class="section-topline"><h2>Projects</h2><button type="button" class="inline-button add-entry" data-array="projects">Add Project</button></div><div id="projects-list" class="entry-list"></div></div>
+              <div class="form-actions"><button type="button" class="secondary-button" id="clear-form">Clear Resume</button><button type="button" class="secondary-button" id="save-resume">Save Resume</button><button type="button" class="cta-button" id="download-resume">Download Resume</button></div>
+            </form>
+            <aside class="panel preview-panel"><div class="preview-header"><h2>Live Resume Preview</h2></div><div id="resume-preview" class="resume-preview" aria-live="polite"></div></aside>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner"><p>© 2026 TriniVitae</p></div></footer>
+    <script src="script.js"></script>
+  </body>
+</html>
