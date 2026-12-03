@@ -4,18 +4,24 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=20.16.0 <21 || >=22.3.0"
   },
   "scripts": {
     "start": "node server.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage"
   },
   "dependencies": {
-    "@google/genai": "^1.0.0",
+    "@google/genai": "^3.7.0",
     "dotenv": "^16.4.7",
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "mammoth": "^1.13.0",
+    "multer": "^2.5.0",
+    "pdf-parse": "^2.4.5"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "axe-core": "^4.14.1",
+    "jsdom": "^26.1.0",
+    "jszip": "^3.10.2"
   }
 }

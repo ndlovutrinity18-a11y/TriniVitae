@@ -838,6 +838,21 @@ function tailorCV(currentCvText, jobDescription) {
   };
 }
 
+function createFallbackAnalysis(cvText) {
+  const result = analyzeCV(cvText);
+  return {
+    score: result.score,
+    assessment: 'This is a basic local checklist, not an AI assessment.',
+    experienceClarity: 'The local checklist cannot assess how clearly your experience and qualifications are communicated.',
+    strengths: result.strengths,
+    missingSections: result.weaknesses,
+    skillsIdentified: ['Skill extraction is available when AI analysis succeeds.'],
+    improvementAreas: result.weaknesses,
+    recommendations: result.suggestions,
+    languageSuggestions: result.suggestions,
+  };
+}
+
 function setResultList(elementId, items) {
   const container = document.getElementById(elementId);
   if (!container) {
@@ -857,125 +872,6 @@ function setResultParagraph(elementId, text) {
   }
   container.textContent = text;
   container.classList.toggle('empty', !text);
-}
-
-function renderAnalysisContent(result) {
-  const score = document.getElementById('cv-score');
-  if (score) score.textContent = result.score;
-  setResultParagraph('cv-assessment', result.assessment);
-  setResultParagraph('cv-experience-clarity', result.experienceClarity);
-  setResultList('cv-strengths', result.strengths.length ? result.strengths : ['No clear strengths were identified.']);
-  setResultList('cv-weaknesses', result.missingSections.length ? result.missingSections : ['No missing or weak sections were identified.']);
-  setResultList('cv-skills', result.skillsIdentified.length ? result.skillsIdentified : ['No skills were clearly identified in the CV.']);
-  setResultList('cv-improvements', result.improvementAreas.length ? result.improvementAreas : ['No specific improvement areas were identified.']);
-  setResultList('cv-recommendations', result.recommendations.length ? result.recommendations : ['No specific recommendations are available.']);
-  setResultList('cv-language-suggestions', result.languageSuggestions.length ? result.languageSuggestions : ['No professional language suggestions are available.']);
-}
-
-function createFallbackAnalysis(cvText) {
-  const result = analyzeCV(cvText);
-  return {
-    score: result.score,
-    assessment: 'This is a basic local checklist, not an AI assessment.',
-    experienceClarity: 'The local checklist cannot assess how clearly your experience and qualifications are communicated.',
-    strengths: result.strengths,
-    missingSections: result.weaknesses,
-    skillsIdentified: ['Skill extraction is available when AI analysis succeeds.'],
-    improvementAreas: result.weaknesses,
-    recommendations: result.suggestions,
-    languageSuggestions: result.suggestions,
-  };
-}
-
-function setAnalysisStatus(message, state = 'info') {
-  const status = document.getElementById('analysis-status');
-  if (!status) {
-    return;
-  }
-  status.textContent = message;
-  status.dataset.state = state;
-}
-
-function isValidAnalysisResponse(analysis) {
-  const isText = (value) => typeof value === 'string' && value.trim().length > 0;
-  const isTextList = (value) => Array.isArray(value)
-    && value.length <= 10
-    && value.every(isText);
-
-  return Boolean(
-    analysis
-    && Number.isInteger(analysis.score)
-    && analysis.score >= 0
-    && analysis.score <= 100
-    && isText(analysis.assessment)
-    && isText(analysis.experienceClarity)
-    && isTextList(analysis.strengths)
-    && isTextList(analysis.missingSections)
-    && isTextList(analysis.skillsIdentified)
-    && isTextList(analysis.improvementAreas)
-    && isTextList(analysis.recommendations)
-    && isTextList(analysis.languageSuggestions)
-  );
-}
-
-async function renderAnalysisResults(event) {
-  event.preventDefault();
-  const cvInput = document.getElementById('cv-analysis-input');
-  const consent = document.getElementById('cv-analysis-consent');
-  const button = document.getElementById('analyze-cv-button');
-  const results = document.getElementById('cv-analysis-results');
-  const cvText = cvInput ? cvInput.value.trim() : '';
-
-  if (button.disabled) {
-    return;
-  }
-  if (!cvText) {
-    setAnalysisStatus('Paste your CV text before requesting an analysis.', 'error');
-    cvInput?.focus();
-    return;
-  }
-  if (cvText.length > 20000) {
-    setAnalysisStatus('CV text must be 20,000 characters or fewer.', 'error');
-    cvInput?.focus();
-    return;
-  }
-  if (!consent?.checked) {
-    renderAnalysisContent(createFallbackAnalysis(cvText));
-    setAnalysisStatus('Consent not provided. Showing the local checklist; your CV was not sent to Google.', 'info');
-    return;
-  }
-
-  button.disabled = true;
-  if (results) results.setAttribute('aria-busy', 'true');
-  setAnalysisStatus('Analyzing your CV. Please wait...', 'loading');
-
-  try {
-    const response = await fetch('/api/cv-analysis', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ cvText, consent: true }),
-    });
-    const payload = await response.json();
-
-    if (!response.ok) {
-      throw new Error(payload?.error || 'The AI service could not complete the analysis.');
-    }
-    if (!isValidAnalysisResponse(payload.analysis)) {
-      throw new Error('The AI service returned an invalid response.');
-    }
-
-    renderAnalysisContent(payload.analysis);
-    setAnalysisStatus('AI analysis complete. Review suggestions carefully and verify that they reflect your actual experience.', 'success');
-  } catch (error) {
-    renderAnalysisContent(createFallbackAnalysis(cvText));
-    const reason = error instanceof TypeError
-      ? 'The AI service could not be reached.'
-      : error.message;
-    setAnalysisStatus(`${reason} Showing the local checklist instead.`, 'error');
-  } finally {
-    button.disabled = false;
-    if (results) results.setAttribute('aria-busy', 'false');
-  }
 }
 
 function renderATSResults() {
@@ -1034,15 +930,16 @@ function attachActions() {
   document.getElementById('save-resume')?.addEventListener('click', saveCurrentResume);
   document.getElementById('download-resume')?.addEventListener('click', downloadResume);
 
-  document.getElementById('cv-analysis-form')?.addEventListener('submit', renderAnalysisResults);
   document.getElementById('ats-analyze-button')?.addEventListener('click', renderATSResults);
   document.getElementById('improve-button')?.addEventListener('click', renderImproveResults);
   document.getElementById('tailor-button')?.addEventListener('click', renderTailorResults);
 
   document.querySelectorAll('[data-clear]').forEach((button) => {
+    if (button.closest('#cv-analysis-form')) {
+      return;
+    }
     button.addEventListener('click', () => {
-      const targetIds = button.dataset.clear.split(',');
-      targetIds.forEach((id) => {
+      button.dataset.clear.split(',').forEach((id) => {
         const field = document.getElementById(id.trim());
         if (field) {
           field.value = '';
@@ -1050,6 +947,15 @@ function attachActions() {
       });
     });
   });
+
+  if (document.getElementById('cv-analysis-form')) {
+    window.TriniVitaeCVAnalysis.initialize({
+      document,
+      fetchFunction: (...args) => window.fetch(...args),
+      FormDataConstructor: window.FormData,
+      createFallbackAnalysis,
+    });
+  }
 }
 
 function initializeApp() {

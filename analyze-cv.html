@@ -33,11 +33,23 @@
           </div>
           <div class="analysis-layout">
             <form id="cv-analysis-form" class="panel form-panel">
+              <fieldset class="document-upload">
+                <legend>Upload a CV document</legend>
+                <button type="button" class="secondary-button" id="choose-cv-document">Choose a PDF or DOCX file</button>
+                <input id="cv-document-input" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Choose a CV document, PDF or DOCX" aria-describedby="upload-help document-upload-status" hidden />
+                <div id="selected-document" class="selected-document" hidden>
+                  <span id="selected-document-name"></span>
+                  <button type="button" class="secondary-button" id="remove-cv-document" aria-label="Remove selected CV document">Remove file</button>
+                </div>
+                <p id="document-upload-status" class="analysis-status" role="status" aria-live="polite" aria-atomic="true">No document selected. Choose one PDF or DOCX file (maximum 5 MB).</p>
+                <p id="upload-help" class="upload-help">The document is sent to TriniVitae for temporary in-memory text extraction. Extracted text is sent to Google Gemini only if you consent below.</p>
+              </fieldset>
+              <p class="input-method-hint">Or paste your CV text below. Use only one method at a time; remove the file or clear the pasted text to switch.</p>
               <label for="cv-analysis-input"><span>Paste your CV text</span></label>
-              <textarea id="cv-analysis-input" rows="18" maxlength="20000" required placeholder="Paste your CV or cover letter text here..."></textarea>
+              <textarea id="cv-analysis-input" rows="18" maxlength="20000" aria-describedby="analysis-status" aria-invalid="false" placeholder="Paste your CV or cover letter text here..."></textarea>
               <label class="consent-label" for="cv-analysis-consent">
                 <input id="cv-analysis-consent" type="checkbox" />
-                <span>I agree to send this CV text to Google Gemini for AI analysis. Do not include information you do not want processed by Google.</span>
+                <span>I consent to send this CV text, including text extracted from an uploaded document, to Google Gemini for AI analysis. Do not include information you do not want processed by Google.</span>
               </label>
               <div id="analysis-status" class="analysis-status" role="status" aria-live="polite" aria-atomic="true"></div>
               <div class="form-actions compact">
@@ -62,6 +74,7 @@
       </section>
     </main>
     <footer class="site-footer"><div class="container footer-inner"><p>© 2026 TriniVitae</p></div></footer>
+    <script src="cv-analysis-component.js"></script>
     <script src="script.js"></script>
   </body>
 </html>
